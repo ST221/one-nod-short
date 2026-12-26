@@ -22,9 +22,13 @@ def problems(line):
         yield f"{len(line)} characters, the limit is {LIMIT}"
     if len(line.splitlines()) != 1 or not line.isprintable():
         yield "it has to stay on one line"
-    if line.count(".") != 1 or not line.endswith("up."):
+    if line != " ".join(line.split()):
+        yield "stray spaces"
+    if sum(line.count(mark) for mark in ".!?") != 1 or not line.endswith("never came back up."):
         yield "one breath only, and it stops on the nod that stayed down"
-    if not 0 <= line.find("nodding") < line.find("Martin") < line.find("one of the nods"):
+    if "because" in line.lower().split():
+        yield "an excuse that explains its own joke is over"
+    if not 0 <= line.find("nodding") < line.find(", Martin,") < line.find("one of the nods"):
         yield "first the nodding, then Martin, then the nod that got away"
 
 
